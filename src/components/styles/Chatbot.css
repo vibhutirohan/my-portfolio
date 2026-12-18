@@ -1,9 +1,9 @@
 /* Chatbot.css */
 .chatbot-wrapper {
     position: fixed;
-    bottom: 130px;
+    bottom: 24px;
     right: 25px;
-    z-index: 9999;
+    z-index: 1000000;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -64,11 +64,11 @@
 .chatbot-window {
     pointer-events: auto;
     position: fixed;
-    bottom: 110px;
+    bottom: 92px;
     right: 25px;
     width: 360px;
-    height: 550px;
-    max-height: calc(100vh - 140px);
+    height: 520px;
+    max-height: calc(100vh - 116px);
     background: rgba(20, 20, 25, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -350,7 +350,7 @@
 /* Responsive */
 @media (max-width: 600px) {
     .chatbot-wrapper {
-        bottom: 25px;
+        bottom: 20px;
         right: 20px;
     }
 }
@@ -359,7 +359,7 @@
     .chatbot-window {
         width: calc(100vw - 40px);
         right: 20px;
-        bottom: 90px;
+        bottom: 88px;
         height: 500px;
         max-height: calc(100vh - 110px);
     }

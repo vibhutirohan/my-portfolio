@@ -8,6 +8,7 @@ import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
+import { config } from "../config";
 
 const SocialIcons = () => {
   useEffect(() => {
@@ -80,7 +81,7 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <a className="resume-button" href="https://drive.google.com/file/d/16ZlyjdCEK6UNQtFVbxUsdq4dz-6yoC8A/view?usp=sharing">
+      <a className="resume-button" href={config.social.resumeUrl} target="_blank" rel="noopener noreferrer">
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />

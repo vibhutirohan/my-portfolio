@@ -1,29 +1,40 @@
 export const config = {
   developer: {
     name: "Rohan",
-    fullName: "Rohan Vibhuti",
-    title: "Software Developer • Data Engineer • AI/ML Engineer",
+    fullName: "Rohan Rajashekhar Vibhuti",
+    displayName: "Rohan Vibhuti",
+    role: "Frontend Software Developer",
+    employmentType: "Full-time",
+    company: "Nassau Financial Group",
+    location: "Hartford, Connecticut, United States",
+    title: "Frontend Software Developer • Software Development • Data Science • Cloud & Data Engineering",
+    rotatingTitles: [
+      "Frontend Software Developer",
+      "Software Developer",
+      "Data Science Graduate",
+      "Data Engineering Enthusiast"
+    ],
     description:
-      "Analytical, detail-driven engineer skilled in software development, cloud data pipelines, and applied AI/ML. I build scalable systems that turn complex data into real-world impact."
+      "I'm Rohan Rajashekhar Vibhuti, a Frontend Software Developer at Nassau Financial Group with a Master's degree in Data Science. I build and maintain enterprise web applications, integrate APIs, troubleshoot complex software issues, and bring a data-driven approach to software engineering."
   },
 
   social: {
     github: "vibhutirohan",
     email: "rohanvibhuti6@gmail.com",
     location: "Connecticut, USA",
-    resumeUrl: "https://drive.google.com/file/d/1U4g9F3RY9gtV-shzOf9e386A_nH522R6/view?usp=sharing",
-    resumeDownloadUrl: "https://drive.google.com/uc?export=download&id=1U4g9F3RY9gtV-shzOf9e386A_nH522R6"
+    resumeUrl: "https://drive.google.com/file/d/17xsQUUGEoqMWNbWpYtsHU8FgG88RG1G8/view?usp=sharing",
+    resumeDownloadUrl: "https://drive.google.com/uc?export=download&id=17xsQUUGEoqMWNbWpYtsHU8FgG88RG1G8"
   },
 
   about: {
     title: "Who I Am",
-    description: `
-I'm an engineer who loves turning messy data into clean, functional software. I specialize in building full-stack applications and architecting the cloud pipelines that power them behind the scenes.
+    description: `I am a Frontend Software Developer at Nassau Financial Group in Hartford, Connecticut, with a Master of Science in Data Science from the University of New Haven.
 
-In the past few years, I have worked across the stack from developing responsive React interfaces and secure APIs, to training machine learning models and engineering reliable Python data pipelines for real-world production systems. 
+My professional experience spans enterprise software development, frontend engineering, API integration, cloud-based applications and data engineering. At Nassau Financial Group, I contribute to the development and maintenance of annuity web applications, implement business-driven features, investigate software defects and collaborate with cross-functional teams to deliver reliable application enhancements.
 
-I'm naturally curious. Whether I'm debugging complex cloud deployments or building AI agents from scratch using LLMs, I care deeply about writing clean, maintainable code that actually solves user problems without over-engineering the solution.
-`
+My technical background combines JavaScript, TypeScript, React, Next.js and Vue.js with Python, SQL, AWS and enterprise data engineering. This interdisciplinary foundation allows me to approach software development with both an engineering and analytical perspective.
+
+I am interested in building scalable, reliable and user-focused software while continuing to strengthen my expertise in modern frontend architecture, cloud technologies and intelligent applications.`
   },
 
   /* ============================
@@ -33,15 +44,19 @@ I'm naturally curious. Whether I'm debugging complex cloud deployments or buildi
     {
       degree: "Master of Science in Data Science",
       institution: "University of New Haven",
+      location: "West Haven, Connecticut",
       url: "https://www.newhaven.edu/index.php",
-      period: "2024 – 2026",
+      period: "August 2024 – May 2026",
+      status: "Completed",
       cgpa: "3.6 / 4.0"
     },
     {
-      degree: "Bachelor of Engineering in Information Science & Engineering",
-      institution: "Sapthagiri College of Engineering",
-      url: "https://www.sapthagiri.edu.in/",
-      period: "2019 – 2023",
+      degree: "Bachelor of Engineering in Information Science",
+      institution: "Visvesvaraya Technological University",
+      location: "Bengaluru, India",
+      url: "https://vtu.ac.in/",
+      period: "August 2019 – August 2023",
+      status: "Completed",
       cgpa: "8.6 / 10"
     }
   ],
@@ -51,125 +66,173 @@ I'm naturally curious. Whether I'm debugging complex cloud deployments or buildi
      ============================ */
   experiences: [
     {
-      id: 'nassau-frontend',
-      title: 'Frontend Developer Intern',
-      company: 'Nassau Financial Group',
-      location: 'Hartford, Connecticut, United States',
-      startDate: 'Aug 2026',
-      endDate: 'Present',
+      id: "nassau-financial-group",
+      title: "Frontend Software Developer",
+      company: "Nassau Financial Group",
+      location: "Hartford, Connecticut, United States",
+      startDate: "June 2026",
+      endDate: "Present",
       current: true,
-      description:
-        'Developing and enhancing customer-facing and internal enterprise applications through frontend development, backend integrations, and cloud-based services, with a focus on usability, business functionality, and reliable digital workflows.',
-      achievements: [
-        'Develop and enhance frontend and backend features across customer, agent, and employee applications using JavaScript, Vue.js, Node.js, REST APIs, and AWS services.',
-        'Implement UI enhancements, role-based functionality, product-specific business rules, and backend data mappings to support policy servicing, account values, documents, payments, and digital workflows.',
-        'Troubleshoot and improve end-to-end application flows by tracing issues across the UI, APIs, AWS Lambda functions, and backend services to deliver reliable and user-friendly solutions.'
+      employmentType: "Full-time",
+      status: "Current",
+      progression: [
+        "Data Engineer Intern",
+        "Frontend Developer Intern",
+        "Frontend Software Developer (Full-time)"
       ],
-      stack: [
-        'JavaScript',
-        'Vue.js',
-        'Node.js',
-        'REST APIs',
-        'AWS Lambda',
-        'AWS',
-        'HTML5',
-        'CSS3'
+      roles: [
+        {
+          id: "nassau-frontend-ft",
+          title: "Frontend Software Developer",
+          employmentType: "Full-time",
+          startDate: "November 2026",
+          endDate: "Present",
+          current: true,
+          status: "Current",
+          description:
+            "Building, maintaining, and enhancing enterprise annuity web applications to support insurance workflows, product launches, and business-critical requirements.",
+          achievements: [
+            "Develop and maintain enterprise annuity web applications, supporting insurance-related workflows and business requirements.",
+            "Troubleshoot defects across frontend components, APIs and AWS Lambda services using browser developer tools and source code analysis.",
+            "Implement product launch features, state-specific eligibility rules, account value enhancements and role-based access controls across interconnected web applications.",
+            "Collaborate with cross-functional teams to deliver software enhancements, perform impact analysis, validate release readiness and support application deployments using Git, Jira and Agile methodologies."
+          ],
+          techLabel: "Relevant Technical Areas",
+          stack: [
+            "JavaScript",
+            "Frontend Development",
+            "REST APIs",
+            "AWS Lambda",
+            "Browser DevTools",
+            "Git",
+            "Jira",
+            "Agile Development",
+            "Role-Based Access Control",
+            "Enterprise Web Applications"
+          ]
+        },
+        {
+          id: "nassau-frontend-intern",
+          title: "Frontend Developer Intern",
+          employmentType: "Internship",
+          startDate: "August 2026",
+          endDate: "November 2026",
+          current: false,
+          status: "Completed",
+          description:
+            "Contributed to enterprise insurance portal interfaces, REST API integrations, and annuity product launch updates.",
+          achievements: [
+            "Developed insurance portal interfaces using JavaScript, Vue.js, HTML/CSS and Nunjucks, integrating REST APIs and role-based workflows.",
+            "Supported annuity product launches through navigation, form, configuration and eligibility updates."
+          ],
+          techLabel: "Technologies",
+          stack: ["JavaScript", "Vue.js", "HTML", "CSS", "Nunjucks", "REST APIs"]
+        },
+        {
+          id: "nassau-data-intern",
+          title: "Data Engineer Intern",
+          employmentType: "Internship",
+          startDate: "June 2026",
+          endDate: "August 2026",
+          current: false,
+          status: "Completed",
+          description:
+            "Supported enterprise data warehouse and data governance workflows within an AWS data lake environment for insurance services data.",
+          achievements: [
+            "Supported enterprise data warehouse and data governance workflows within an AWS data lake environment for insurance services data.",
+            "Validated file movement, schema consistency and data availability using SQL Workbench/J, Amazon Redshift and Amazon Athena.",
+            "Documented findings and clarified data delivery requirements with business teams."
+          ],
+          techLabel: "Technologies",
+          stack: [
+            "AWS",
+            "Amazon Redshift",
+            "Amazon Athena",
+            "SQL",
+            "SQL Workbench/J",
+            "Data Lakes",
+            "Data Warehousing",
+            "Data Governance"
+          ]
+        }
       ]
     },
     {
-      id: 'nassau',
-      title: 'Data Engineering Intern',
-      company: 'Nassau Financial Group',
-      location: 'Hartford, Connecticut, United States',
-      startDate: 'Jun 2026',
-      endDate: 'Aug 2026',
+      id: "kitme",
+      title: "Frontend Developer Intern",
+      company: "Kitme Inc",
+      location: "New York, United States",
+      startDate: "January 2026",
+      endDate: "May 2026",
       current: false,
+      employmentType: "Internship",
+      status: "Completed",
       description:
-        'Working with the Enterprise Data Warehouse team on cloud-based data engineering, data governance, and lineage initiatives using AWS services and modern data pipeline workflows.',
+        "Led frontend product development and UI/UX engineering using React and TypeScript, while supporting AI/data product integrations and debugging to deliver a seamless user experience.",
       achievements: [
-        'Supporting Enterprise Data Warehouse initiatives by working with AWS S3, Glue, Athena, DynamoDB, Step Functions, and cloud-based data processing workflows.',
-        'Contributing to a data lineage initiative that helps trace dataset movement from source systems through transformations, landing zones, delivery zones, and downstream targets.',
-        'Analyzing SQL-based transformation logic and cloud pipeline dependencies to improve visibility into source-to-target data flows across the organization.',
-        'Collaborating on data governance improvements by documenting dataset relationships, pipeline steps, and transformation rules for better debugging and operational transparency.'
+        "Engineered responsive, highly interactive product features using React and TypeScript, translating complex Figma wireframes into production-ready UI components.",
+        "Optimized visual consistency across product interfaces by refining spacing systems, typography hierarchy, and smooth, interactive transition details.",
+        "Streamlined collaborative design-to-code workflows to ensure pixel-perfect fidelity with design specifications and mobile responsiveness across all devices.",
+        "Contributed to data workflows and resolved technical debt by debugging AI-related pipelines, ensuring robust system stability and seamless API integrations."
       ],
-      stack: [
-        'AWS S3',
-        'AWS Glue',
-        'AWS Athena',
-        'AWS Step Functions',
-        'DynamoDB',
-        'SQL',
-        'Python',
-        'Data Lineage',
-        'Data Governance',
-        'ETL',
-        'Enterprise Data Warehouse'
-      ]
+      stack: ["React", "TypeScript", "Figma to Code", "Responsive UI", "Python", "AI Workflows"]
     },
     {
-      id: 'kitme',
-      title: 'Data Science & AI Intern',
-      company: 'Kitme Inc.',
-      location: 'New York, United States',
-      startDate: 'Jan 2026',
-      endDate: 'May 2026',
+      id: "extern-ai",
+      title: "AI Automation Engineer",
+      company: "Extern",
+      location: "Remote",
+      startDate: "October 2025",
+      endDate: "December 2025",
       current: false,
-      description: 'Led frontend product development and UI/UX engineering using React and TypeScript, while supporting AI/data product integrations and debugging to deliver a seamless user experience.',
+      employmentType: "Externship",
+      status: "Completed",
+      description:
+        "Designed and automated AI agents for consumer trend discovery and competitor monitoring, enabling real-time market intelligence.",
       achievements: [
-        'Engineered responsive, highly interactive product features using React and TypeScript, translating complex Figma wireframes into production-ready UI components.',
-        'Optimized visual consistency across product interfaces by refining spacing systems, typography hierarchy, and smooth, interactive transition details.',
-        'Streamlined collaborative design-to-code workflows to ensure pixel-perfect fidelity with design specifications and mobile responsiveness across all devices.',
-        'Contributed to data workflows and resolved technical debt by debugging AI-related pipelines, ensuring robust system stability and seamless API integrations.'
+        "Designed and automated AI agents using Python and OpenAI API to automate consumer trend discovery and competitor monitoring",
+        "Enabled real-time market intelligence and business insights through automated data collection and analysis",
+        "Built automated pipelines for continuous monitoring of market trends and competitor activities"
       ],
-      stack: ['React', 'TypeScript', 'Figma to Code', 'Responsive UI', 'Python', 'AI Workflows']
+      stack: ["Python", "OpenAI API", "LangChain", "n8n", "AI Agents", "LLMs"]
     },
     {
-      id: 'extern-ai',
-      title: 'AI Automation Engineer',
-      company: 'Extern',
-      location: 'Remote',
-      startDate: 'Oct 2025',
-      endDate: 'Dec 2025',
+      id: "uplaud",
+      title: "Software Developer Intern",
+      company: "Uplaud Inc",
+      location: "Austin, Texas, United States",
+      startDate: "May 2025",
+      endDate: "August 2025",
       current: false,
-      description: 'Designed and automated AI agents for consumer trend discovery and competitor monitoring, enabling real-time market intelligence.',
+      employmentType: "Internship",
+      status: "Completed",
+      description:
+        "Engineered WhatsApp OTP authentication flow using React and Twilio API, enhancing user login experience with comprehensive validation.",
       achievements: [
-        'Designed and automated AI agents using Python and OpenAI API to automate consumer trend discovery and competitor monitoring',
-        'Enabled real-time market intelligence and business insights through automated data collection and analysis',
-        'Built automated pipelines for continuous monitoring of market trends and competitor activities'
+        "Engineered WhatsApp OTP authentication flow using React and Twilio API, enhancing user login experience through comprehensive edge-case validation",
+        "Implemented realistic user journey mapping to identify and handle all authentication edge cases",
+        "Integrated frontend with backend using Airtable to store and retrieve user profiles on login and return visits"
       ],
-      stack: ['Python', 'OpenAI API', 'LangChain', 'n8n', 'AI Agents', 'LLMs']
+      stack: ["React", "Twilio API", "WhatsApp API", "Airtable", "JavaScript", "TypeScript"]
     },
     {
-      id: 'uplaud',
-      title: 'Software Developer Intern',
-      company: 'Uplaud Inc',
-      location: 'Austin, Texas, United States',
-      startDate: 'May 2025',
-      endDate: 'Aug 2025',
+      id: "cognizant",
+      title: "Full Stack Developer Intern",
+      company: "Cognizant Technology Solutions",
+      location: "Chennai, India",
+      startDate: "December 2023",
+      endDate: "July 2024",
       current: false,
-      description: 'Engineered WhatsApp OTP authentication flow using React and Twilio API, enhancing user login experience with comprehensive validation.',
+      employmentType: "Internship",
+      status: "Completed",
+      description:
+        "Architected enterprise-grade full-stack applications serving production traffic for multiple business-critical operations.",
       achievements: [
-        'Engineered WhatsApp OTP authentication flow using React and Twilio API, enhancing user login experience through comprehensive edge-case validation',
-        'Implemented realistic user journey mapping to identify and handle all authentication edge cases',
-        'Integrated frontend with backend using Airtable to store and retrieve user profiles on login and return visits'
+        "Architected enterprise-grade full-stack applications using Java, Spring Boot, Maven, and AngularJS with MySQL database",
+        "Served production traffic for multiple business-critical operations with high availability and performance",
+        "Enhanced application performance through database query optimization and code refactoring, reducing average page load times by 30%"
       ],
-      stack: ['React', 'Twilio API', 'WhatsApp API', 'Airtable', 'JavaScript', 'TypeScript']
-    },
-    {
-      id: 'cognizant',
-      title: 'Full Stack Developer Intern',
-      company: 'Cognizant Technology Solutions',
-      location: 'Chennai, India',
-      startDate: 'Dec 2023',
-      endDate: 'Jul 2024',
-      current: false,
-      description: 'Architected enterprise-grade full-stack applications serving production traffic for multiple business-critical operations.',
-      achievements: [
-        'Architected enterprise-grade full-stack applications using Java, Spring Boot, Maven, and AngularJS with MySQL database',
-        'Served production traffic for multiple business-critical operations with high availability and performance',
-        'Enhanced application performance through database query optimization and code refactoring, reducing average page load times by 30%'
-      ],
-      stack: ['Java', 'Spring Boot', 'Maven', 'AngularJS', 'MySQL', 'REST APIs', 'Agile']
+      stack: ["Java", "Spring Boot", "Maven", "AngularJS", "MySQL", "REST APIs", "Agile"]
     }
   ],
 
@@ -280,50 +343,44 @@ I'm naturally curious. Whether I'm debugging complex cloud deployments or buildi
      ============================ */
   skills: {
     develop: {
-      title: "DEVELOP",
-      description: "Full-stack development with modern, scalable technologies.",
+      title: "SOFTWARE",
+      description: "Enterprise frontend & full-stack application development.",
       details:
-        "Experience building stable, production-ready applications across the frontend, backend, and cloud.",
+        "Building scalable, maintainable web applications, REST API integrations, and role-based workflows across modern JavaScript ecosystems.",
       tools: [
-        "Python",
-        "Java",
         "JavaScript",
         "TypeScript",
-        "SQL",
-        "R",
-        "C++",
         "React",
+        "Next.js",
+        "Vue.js",
         "Angular",
         "Node.js",
+        "Python",
+        "Java",
         "Spring Boot",
-        "Docker",
-        "CI/CD",
         "REST APIs",
         "Git"
       ]
     },
 
     design: {
-      title: "DATA & AI",
-      description: "Data engineering, machine learning, and AI automation.",
+      title: "CLOUD & DATA",
+      description: "AWS cloud services, data engineering & enterprise warehouses.",
       details:
-        "Skilled in cloud data pipelines, ETL workflows, predictive modeling, and intelligent automation.",
+        "Experience supporting data lakes, ETL workflows, schema validation, data governance, and serverless cloud applications.",
       tools: [
         "AWS",
         "GCP",
+        "AWS Lambda",
+        "Amazon S3",
+        "AWS Glue",
+        "Amazon Athena",
+        "Amazon Redshift",
+        "DynamoDB",
         "PySpark",
-        "TensorFlow",
-        "PyTorch",
-        "LangChain",
-        "OpenAI API",
-        "Deep Learning",
-        "NLP",
         "Airflow",
-        "MySQL",
-        "MongoDB",
-        "Streamlit",
-        "Power BI",
-        "n8n"
+        "SQL",
+        "Docker"
       ]
     }
   }

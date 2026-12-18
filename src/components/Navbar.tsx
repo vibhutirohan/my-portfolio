@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import Lenis from "lenis";
 import { Link, useLocation } from "react-router-dom";
 import "./styles/Navbar.css";
+import { config } from "../config";
 
 gsap.registerPlugin(ScrollTrigger);
 export let lenis: Lenis | null = null;
@@ -144,7 +145,7 @@ const Navbar = () => {
           {/* Added Resume link for mobile view */}
           <li className="mobile-resume-link" style={window.innerWidth <= 768 ? { display: 'block' } : { display: 'none' }}>
             <a
-              href="https://drive.google.com/file/d/16ZlyjdCEK6UNQtFVbxUsdq4dz-6yoC8A/view?usp=sharing"
+              href={config.social.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
@@ -156,7 +157,7 @@ const Navbar = () => {
 
         {/* RIGHT SIDE — Resume */}
         <a
-          href="https://drive.google.com/file/d/16ZlyjdCEK6UNQtFVbxUsdq4dz-6yoC8A/view?usp=sharing"
+          href={config.social.resumeUrl}
           className="navbar-resume"
           target="_blank"
           rel="noopener noreferrer"

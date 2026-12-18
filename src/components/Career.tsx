@@ -1,4 +1,4 @@
-import { FaBriefcase, FaCalendar, FaCheck, FaLocationDot } from "react-icons/fa6";
+import { FaArrowRight, FaBriefcase, FaCalendar, FaCheck, FaLocationDot } from "react-icons/fa6";
 import "./styles/Career.css";
 import { config } from "../config";
 import { useEffect, useRef } from "react";
@@ -6,6 +6,37 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+
+interface RoleEntry {
+  id: string;
+  title: string;
+  employmentType: string;
+  startDate: string;
+  endDate: string;
+  current: boolean;
+  status: string;
+  description?: string;
+  achievements?: string[];
+  techLabel?: string;
+  stack?: string[];
+}
+
+interface ExperienceEntry {
+  id?: string;
+  title: string;
+  company: string;
+  location: string;
+  startDate: string;
+  endDate: string;
+  current: boolean;
+  employmentType?: string;
+  status?: string;
+  description?: string;
+  achievements?: string[];
+  stack?: string[];
+  progression?: string[];
+  roles?: RoleEntry[];
+}
 
 const Career = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,7 +51,8 @@ const Career = () => {
       const content = card.querySelector(".timeline-card");
 
       if (dot) {
-        gsap.fromTo(dot,
+        gsap.fromTo(
+          dot,
           { scale: 0 },
           {
             scale: 1,
@@ -29,13 +61,14 @@ const Career = () => {
             scrollTrigger: {
               trigger: card,
               start: "top 85%",
-            }
+            },
           }
         );
       }
 
       if (content) {
-        gsap.fromTo(content,
+        gsap.fromTo(
+          content,
           { opacity: 0, x: 50 },
           {
             opacity: 1,
@@ -46,31 +79,11 @@ const Career = () => {
             scrollTrigger: {
               trigger: card,
               start: "top 85%",
-            }
+            },
           }
         );
       }
     });
-
-    // Highlights animation
-    const highlights = gsap.utils.toArray(".highlight-card") as HTMLElement[];
-    highlights.forEach((card, i) => {
-      gsap.fromTo(card,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          delay: i * 0.2,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".career-highlights-section",
-            start: "top 85%",
-          }
-        }
-      );
-    });
-
   }, []);
 
   return (
@@ -82,7 +95,7 @@ const Career = () => {
             My <span className="title-accent">Experience</span>
           </h2>
           <p className="career-hero-subtitle">
-            A timeline of my professional journey building scalable, high-impact systems.
+            A timeline of my progression from software engineering internships to full-time enterprise development.
           </p>
         </div>
       </div>
@@ -95,68 +108,207 @@ const Career = () => {
             <div className="timeline-line"></div>
 
             <div className="timeline-list">
-              {config.experiences.map((exp, index) => (
+              {(config.experiences as ExperienceEntry[]).map((exp, index) => (
                 <div key={exp.id || index} className="timeline-card-wrapper">
                   {/* Dot */}
                   <div className="timeline-dot-container">
-                    <div className="timeline-dot"></div>
+                    <div
+                      className={`timeline-dot ${exp.current ? "timeline-dot-current" : ""}`}
+                    ></div>
                   </div>
 
                   {/* Card Content */}
-                  <div className="timeline-card">
-                    <div className="timeline-card-header">
-                      <div className="timeline-card-title-row">
-                        <div className="timeline-role-info">
-                          <h3 className="timeline-role">{exp.title}</h3>
-                          <div className="timeline-company">
-                            <FaBriefcase className="timeline-icon-small" />
-                            {exp.company}
+                  {exp.roles && exp.roles.length > 0 ? (
+                    <div className="timeline-card timeline-card-grouped">
+                      <div className="timeline-card-header">
+                        <div className="timeline-card-title-row">
+                          <div className="timeline-role-info">
+                            <h3 className="timeline-role">{exp.company}</h3>
+                            <div className="timeline-company">
+                              <FaBriefcase className="timeline-icon-small" />
+                              {exp.title} • {exp.employmentType}
+                            </div>
                           </div>
+                          {exp.current && (
+                            <div className="timeline-header-badges">
+                              <span className="timeline-badge-current">Current Role</span>
+                              <span className="timeline-badge-fulltime">{exp.employmentType}</span>
+                            </div>
+                          )}
                         </div>
-                        {exp.current && (
-                          <span className="timeline-badge-current">Current</span>
+
+                        <div className="timeline-meta-row">
+                          <span className="timeline-meta-item">
+                            <FaLocationDot className="timeline-icon-xs" />
+                            {exp.location}
+                          </span>
+                          <span className="timeline-meta-item">
+                            <FaCalendar className="timeline-icon-xs" />
+                            {exp.startDate} — {exp.endDate}
+                          </span>
+                        </div>
+
+                        {exp.progression && exp.progression.length > 0 && (
+                          <div className="career-progression-bar" aria-label="Career progression at Nassau Financial Group">
+                            <span className="career-progression-label">Career Progression</span>
+                            <div className="career-progression-steps">
+                              {exp.progression.map((step, stepIndex) => {
+                                const isLatest = stepIndex === exp.progression!.length - 1;
+                                return (
+                                  <span key={step} className="career-progression-step-wrap">
+                                    <span
+                                      className={`career-progression-step ${isLatest ? "is-current" : ""}`}
+                                    >
+                                      {step}
+                                    </span>
+                                    {!isLatest && (
+                                      <FaArrowRight className="career-progression-arrow" aria-hidden="true" />
+                                    )}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          </div>
                         )}
                       </div>
 
-                      <div className="timeline-meta-row">
-                        <span className="timeline-meta-item">
-                          <FaLocationDot className="timeline-icon-xs" />
-                          {exp.location}
-                        </span>
-                        <span className="timeline-meta-item">
-                          <FaCalendar className="timeline-icon-xs" />
-                          {exp.startDate} — {exp.endDate}
-                        </span>
-                      </div>
-                    </div>
+                      <div className="timeline-card-content">
+                        <div className="grouped-roles-list">
+                          {exp.roles.map((role) => (
+                            <div
+                              key={role.id}
+                              className={`grouped-role-item ${role.current ? "is-current-role" : "is-completed-role"}`}
+                            >
+                              <div
+                                className={`grouped-role-dot ${role.current ? "is-current-role" : ""}`}
+                                aria-hidden="true"
+                              ></div>
 
-                    <div className="timeline-card-content">
-                      <p className="timeline-description">
-                        {exp.description}
-                      </p>
+                              <div className="grouped-role-header">
+                                <div className="grouped-role-title-row">
+                                  <h4 className="grouped-role-title">{role.title}</h4>
+                                  <div className="grouped-role-badges">
+                                    <span className="timeline-badge-type">{role.employmentType}</span>
+                                    {role.current ? (
+                                      <span className="timeline-badge-current">Current</span>
+                                    ) : (
+                                      <span className="timeline-badge-completed">{role.status}</span>
+                                    )}
+                                  </div>
+                                </div>
 
-                      <div className="timeline-achievements">
-                        <h4>Key Achievements</h4>
-                        <ul>
-                          {exp.achievements?.map((achievement: string, i: number) => (
-                            <li key={i}>
-                              <FaCheck className="timeline-check-icon" />
-                              <span>{achievement}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                                <div className="timeline-meta-row grouped-role-meta">
+                                  <span className="timeline-meta-item">
+                                    <FaCalendar className="timeline-icon-xs" />
+                                    {role.startDate} — {role.endDate}
+                                  </span>
+                                </div>
+                              </div>
 
-                      <div className="timeline-tech-stack">
-                        <h4>Technologies</h4>
-                        <div className="timeline-badges">
-                          {exp.stack?.map((tech: string) => (
-                            <span key={tech} className="timeline-badge">{tech}</span>
+                              {role.description && (
+                                <p className="timeline-description">{role.description}</p>
+                              )}
+
+                              {role.achievements && role.achievements.length > 0 && (
+                                <div className="timeline-achievements">
+                                  <h5>Responsibilities</h5>
+                                  <ul>
+                                    {role.achievements.map((achievement, i) => (
+                                      <li key={i}>
+                                        <FaCheck className="timeline-check-icon" />
+                                        <span>{achievement}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {role.stack && role.stack.length > 0 && (
+                                <div className="timeline-tech-stack">
+                                  <h5>{role.techLabel || "Technologies"}</h5>
+                                  <div className="timeline-badges">
+                                    {role.stack.map((tech) => (
+                                      <span key={tech} className="timeline-badge">
+                                        {tech}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
                           ))}
                         </div>
                       </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="timeline-card">
+                      <div className="timeline-card-header">
+                        <div className="timeline-card-title-row">
+                          <div className="timeline-role-info">
+                            <h3 className="timeline-role">{exp.title}</h3>
+                            <div className="timeline-company">
+                              <FaBriefcase className="timeline-icon-small" />
+                              {exp.company}
+                            </div>
+                          </div>
+                          <div className="timeline-header-badges">
+                            {exp.employmentType && (
+                              <span className="timeline-badge-type">{exp.employmentType}</span>
+                            )}
+                            {exp.current ? (
+                              <span className="timeline-badge-current">Current</span>
+                            ) : (
+                              <span className="timeline-badge-completed">{exp.status || "Completed"}</span>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="timeline-meta-row">
+                          <span className="timeline-meta-item">
+                            <FaLocationDot className="timeline-icon-xs" />
+                            {exp.location}
+                          </span>
+                          <span className="timeline-meta-item">
+                            <FaCalendar className="timeline-icon-xs" />
+                            {exp.startDate} — {exp.endDate}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="timeline-card-content">
+                        {exp.description && (
+                          <p className="timeline-description">{exp.description}</p>
+                        )}
+
+                        {exp.achievements && exp.achievements.length > 0 && (
+                          <div className="timeline-achievements">
+                            <h4>Key Achievements</h4>
+                            <ul>
+                              {exp.achievements.map((achievement, i) => (
+                                <li key={i}>
+                                  <FaCheck className="timeline-check-icon" />
+                                  <span>{achievement}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {exp.stack && exp.stack.length > 0 && (
+                          <div className="timeline-tech-stack">
+                            <h4>Technologies</h4>
+                            <div className="timeline-badges">
+                              {exp.stack.map((tech) => (
+                                <span key={tech} className="timeline-badge">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

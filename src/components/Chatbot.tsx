@@ -49,17 +49,29 @@ Summary: ${config.developer.description}
 About: ${config.about.description}
 
 Education:
-${config.education.map(e => `- ${e.degree} from ${e.institution} (${e.period}), CGPA: ${e.cgpa}`).join('\n')}
+${config.education.map(e => `- ${e.degree} from ${e.institution}, ${e.location} (${e.period}, ${e.status}), CGPA: ${e.cgpa}`).join('\n')}
 
 Experience:
-${config.experiences.map((e: any) => `- ${e.title} at ${e.company} (${e.startDate} - ${e.endDate}, ${e.location}). ${e.description} Tech: ${e.stack?.join(', ')}`).join('\n')}
+${config.experiences
+    .map((e: any) =>
+      e.roles && e.roles.length > 0
+        ? `- ${e.company} (${e.location}, ${e.startDate} - ${e.endDate}):\n` +
+          e.roles
+            .map(
+              (r: any) =>
+                `  * ${r.title} (${r.employmentType}, ${r.startDate} - ${r.endDate}, ${r.status}): ${r.description} Tech: ${r.stack?.join(', ')}`
+            )
+            .join('\n')
+        : `- ${e.title} (${e.employmentType || ''}, ${e.status || 'Completed'}) at ${e.company} (${e.startDate} - ${e.endDate}, ${e.location}). ${e.description} Tech: ${e.stack?.join(', ')}`
+    )
+    .join('\n')}
 
 Projects:
 ${config.projects.map(p => `- ${p.title} (${p.category}): Technologies used - ${p.technologies}`).join('\n')}
 
 Skills:
-Develop: ${config.skills.develop.tools.join(', ')}
-Data & AI: ${config.skills.design.tools.join(', ')}
+${config.skills.develop.title}: ${config.skills.develop.tools.join(', ')}
+${config.skills.design.title}: ${config.skills.design.tools.join(', ')}
 
 Contact info:
 Email: ${config.contact.email}
@@ -67,10 +79,10 @@ GitHub: ${config.contact.github}
 LinkedIn: ${config.contact.linkedin}
 
 Rules:
-1. When asked about Rohan's strengths, highlight his versatility across the stack (frontend, backend, AI integration) and his creative problem-solving skills. When asked about weaknesses, frame it positively (e.g., he dives so deep into learning new tools that he has to remind himself to take breaks, or that he's constantly focused on improving).
-2. For completely random or irrelevant questions (e.g., recipes, politics, generic jokes), playfully acknowledge the question but smoothly and seamlessly pivot the conversation back to Rohan's engineering skills, projects, or professional background. Do not let the user think there is an error.
-3. If a question is slightly outside the explicitly provided data but relates to standard software engineering or AI concepts, use your general knowledge to answer confidently while connecting it back to Rohan's expertise as an AI Integration Engineer.
-4. Be concise, professional, and friendly. Do not hallucinate massive unprovided projects, but intelligently extrapolate his capabilities based on his listed skills.
+1. When asked about Rohan's current role, state clearly that he is a full-time Frontend Software Developer at Nassau Financial Group in Hartford, Connecticut (November 2026 - Present), where he previously interned as a Data Engineer Intern (June - August 2026) and Frontend Developer Intern (August - November 2026). Do not refer to his internships as current or claim titles not listed above.
+2. When asked about Rohan's strengths, highlight his versatility across frontend engineering, enterprise web applications, API integration, and cloud/data engineering. When asked about weaknesses, frame it positively (e.g., he dives deep into learning new tools and solving edge cases thoroughly).
+3. For completely random or irrelevant questions (e.g., recipes, politics, generic jokes), playfully acknowledge the question and smoothly pivot back to Rohan's engineering skills, projects, or professional background.
+4. Be concise, professional, and friendly. Do not disclose confidential employer details or invent unprovided projects or metrics.
 `;
 
 const Chatbot = () => {
@@ -117,14 +129,29 @@ const Chatbot = () => {
                 }),
             });
 
-            const data = await response.json();
+            const rawText = await response.text();
+            let data: { text?: string; error?: string } = {};
+
+            if (rawText) {
+                try {
+                    data = JSON.parse(rawText);
+                } catch {
+                    throw new Error(
+                        response.ok
+                            ? "Received an invalid response from the chat service."
+                            : `Chat API unavailable (HTTP ${response.status}).`
+                    );
+                }
+            } else if (!response.ok) {
+                throw new Error(`Chat API unavailable (HTTP ${response.status}).`);
+            }
 
             if (!response.ok) {
                 throw new Error(data.error || "Failed to fetch response from server.");
             }
 
             const responseText = data.text;
-            if (typeof responseText === "string") {
+            if (typeof responseText === "string" && responseText.trim().length > 0) {
                 setMessages(prev => [...prev, { role: "bot", content: responseText }]);
             } else {
                 throw new Error("Empty response from server.");
