@@ -141,15 +141,207 @@
   font-size: 14px;
 }
 
+.timeline-header-badges,
+.grouped-role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .timeline-badge-current {
-  background: rgba(34, 197, 94, 0.1);
-  color: #22c55e;
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
   padding: 4px 12px;
   border-radius: 50px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
+}
+
+.timeline-badge-fulltime {
+  background: rgba(194, 164, 255, 0.14);
+  color: var(--accentColor);
+  border: 1px solid rgba(194, 164, 255, 0.32);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.timeline-badge-type {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.timeline-badge-completed {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.timeline-dot-current {
+  background-color: #22c55e;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.7);
+}
+
+.timeline-card-grouped {
+  border-color: rgba(194, 164, 255, 0.25);
+}
+
+/* Career Progression Strip */
+.career-progression-bar {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(194, 164, 255, 0.06);
+  border: 1px solid rgba(194, 164, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-progression-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.career-progression-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.career-progression-step-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.career-progression-step {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.career-progression-step.is-current {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  font-weight: 600;
+}
+
+.career-progression-arrow {
+  font-size: 11px;
+  color: var(--accentColor);
+  flex-shrink: 0;
+}
+
+/* Grouped Sub-roles */
+.grouped-roles-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 26px;
+}
+
+.grouped-roles-list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: rgba(194, 164, 255, 0.28);
+}
+
+.grouped-role-item {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.grouped-role-item.is-current-role {
+  background: rgba(34, 197, 94, 0.035);
+  border-color: rgba(34, 197, 94, 0.22);
+}
+
+.grouped-role-item.is-completed-role {
+  opacity: 0.9;
+}
+
+.grouped-role-dot {
+  position: absolute;
+  left: -25px;
+  top: 26px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(194, 164, 255, 0.55);
+  border: 2px solid var(--backgroundColor);
+}
+
+.grouped-role-dot.is-current-role {
+  width: 12px;
+  height: 12px;
+  left: -26px;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+}
+
+.grouped-role-header {
+  margin-bottom: 14px;
+}
+
+.grouped-role-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.grouped-role-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.grouped-role-meta {
+  font-size: 13px;
+}
+
+.grouped-role-item h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 10px;
 }
 
 .timeline-meta-row {
@@ -322,5 +514,31 @@
   .timeline-card-title-row {
     flex-direction: column;
     gap: 10px;
+  }
+
+  .grouped-roles-list {
+    padding-left: 18px;
+    gap: 20px;
+  }
+
+  .grouped-roles-list::before {
+    left: 4px;
+  }
+
+  .grouped-role-item {
+    padding: 16px;
+  }
+
+  .grouped-role-dot {
+    left: -18px;
+    top: 22px;
+  }
+
+  .grouped-role-dot.is-current-role {
+    left: -19px;
+  }
+
+  .career-progression-step {
+    font-size: 12px;
   }
 }

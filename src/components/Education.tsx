@@ -26,6 +26,11 @@ const Education = () => {
                 {" "}• {edu.period}
               </h4>
 
+              <div className="edu-meta-row">
+                <span className="edu-location">{edu.location}</span>
+                {edu.status && <span className="edu-status-badge">{edu.status}</span>}
+              </div>
+
               <div className="edu-cgpa-box">
                 <span>CGPA:</span> <strong>{edu.cgpa}</strong>
               </div>
